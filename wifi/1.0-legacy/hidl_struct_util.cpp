@@ -2295,6 +2295,8 @@ WifiChannelWidthInMhz convertLegacyWifiChannelWidthToHidl(
             return WifiChannelWidthInMhz::WIDTH_10;
         case legacy_hal::WIFI_CHAN_WIDTH_INVALID:
             return WifiChannelWidthInMhz::WIDTH_INVALID;
+        case legacy_hal::WIFI_CHAN_WIDTH_320:
+            return WifiChannelWidthInMhz::WIDTH_160;
     };
     CHECK(false) << "Unknown legacy type: " << type;
 }
@@ -2323,6 +2325,8 @@ RttPreamble convertLegacyRttPreambleToHidl(legacy_hal::wifi_rtt_preamble type) {
             return RttPreamble::VHT;
         case legacy_hal::WIFI_RTT_PREAMBLE_HE:
             return RttPreamble::HE;
+        case legacy_hal::WIFI_RTT_PREAMBLE_EHT:
+            return RttPreamble::VHT;
     };
     CHECK(false) << "Unknown legacy type: " << type;
 }
@@ -2358,6 +2362,8 @@ RttBw convertLegacyRttBwToHidl(legacy_hal::wifi_rtt_bw type) {
         case legacy_hal::WIFI_RTT_BW_80:
             return RttBw::BW_80MHZ;
         case legacy_hal::WIFI_RTT_BW_160:
+            return RttBw::BW_160MHZ;
+        case legacy_hal::WIFI_RTT_BW_320:
             return RttBw::BW_160MHZ;
     };
     CHECK(false) << "Unknown legacy type: " << type;
