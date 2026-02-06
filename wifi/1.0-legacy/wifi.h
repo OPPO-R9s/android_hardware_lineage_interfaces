@@ -16,6 +16,7 @@
 
 #ifndef WIFI_H_
 #define WIFI_H_
+#undef NAN
 
 #include <functional>
 
